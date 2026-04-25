@@ -1,0 +1,55 @@
+<div class="demo-container">
+  <h2>Dynamic Template Demo</h2>
+
+  <!-- Example 1: Using TemplateRef Input -->
+  <app-dynamic-template-component title="User Card Template" [template]="userCardTemplate" [data]="userData">
+  </app-dynamic-template-component>
+
+  <!-- Example 2: Using Content Projection -->
+  <app-dynamic-template-component title="Simple Content Projection">
+    <p>This is simple content projection!</p>
+    <p>You can pass any HTML content here.</p>
+    <button (click)="onClick()">Click me!</button>
+  </app-dynamic-template-component>
+
+  <!-- Example 3: Using Named Content Projection -->
+  <app-dynamic-template-component title="Named Content Projection">
+    <div header>
+      <h3>Custom Header</h3>
+      <p>This is the header section</p>
+    </div>
+    <div body>
+      <p>This is the main body content.</p>
+      <ul>
+        <li>Feature 1</li>
+        <li>Feature 2</li>
+        <li>Feature 3</li>
+      </ul>
+    </div>
+  </app-dynamic-template-component>
+
+  <!-- Example 4: Using ContentChild Template -->
+  <app-dynamic-template-component title="ContentChild Template" [data]="productData">
+    <ng-template #customTemplatexxx let-data>
+      <div class="product-card">
+        <h4>Product: {{ data.name }}</h4>
+        <p>Price: ${{ data.price }}</p>
+        <p>Description: {{ data.description }}</p>
+      </div>
+    </ng-template>
+  </app-dynamic-template-component>
+</div>
+
+<!-- Define templates -->
+<ng-template #userCardTemplate let-user>
+  <div class="user-card">
+    <div class="user-avatar">
+      <img [src]="user.avatar" [alt]="user.name" />
+    </div>
+    <div class="user-info">
+      <h4>{{ user.name }}</h4>
+      <p>{{ user.email }}</p>
+      <p>Role: {{ user.role }}</p>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,29 @@
+<div class="dynamic-wrapper">
+  <h3>{{ title }}</h3>
+  
+  <!-- Method 1: TemplateRef Input -->
+  <div class="template-area" *ngIf="template">
+    <ng-container *ngTemplateOutlet="template; context: templateContext"></ng-container>
+  </div>
+  
+  <!-- Method 2: Content Projection -->
+  <div class="content-area">
+    <ng-content></ng-content>
+  </div>
+  
+  <!-- Method 3: Named Content -->
+  <div class="named-content">
+    <div class="header-area">
+      <ng-content select="[header]"></ng-content>
+    </div>
+    <div class="body-area">
+      <ng-content select="[body]"></ng-content>
+    </div>
+  </div>
+
+  <!-- Method 4: ContentChild Template -->
+  <div class="content-child-area" *ngIf="customTemplatey">
+    <ng-container *ngTemplateOutlet="customTemplatey; context: templateContext"></ng-container>
+  </div>
+
+</div>

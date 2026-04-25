@@ -8,6 +8,10 @@ export const routes: Routes = [
      // {path: 'test', loadComponent: () => import('./test-component/test-component').then(comp => comp.TestComponent)
      // },
      // {path: 'form', loadComponent: () => import('./form-component/form-component').then(comp => comp.FormComponent)},
-     {path: 'ng-template', loadComponent: () => import('./ng-template-component/ng-template-component').then(comp => comp.NgTemplateComponent)}
-     // {path: 'ng-template', component: FormComponent}
+     // {path: '', redirectTo: '/dynamic-template-demo', pathMatch: 'full'},
+     {path: 'ng-template', loadComponent: () => import('./ng-template-component/ng-template-component').then(comp => comp.NgTemplateComponent)},
+     {path: 'rxjs-operator', loadComponent: () => import('./rxjs-operator-component/rxjs-operator-component').then(comp => comp.RxjsOperatorComponent)},
+     {path: 'dynamic-template', loadComponent: () => import('./dynamic-template-component/dynamic-template-component').then(comp => comp.DynamicTemplateComponent)},
+     {path: 'dynamic-template-demo', loadComponent: () => import('./dynamic-template-demo-component/dynamic-template-demo-component').then(comp => comp.DynamicTemplateDemoComponent)},
+     // {path: '**', redirectTo: '/dynamic-template-demo'}
     ];

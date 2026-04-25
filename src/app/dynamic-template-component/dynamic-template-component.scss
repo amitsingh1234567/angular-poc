@@ -1,0 +1,27 @@
+.dynamic-wrapper {
+  border: 2px solid #007bff;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 10px 0;
+  background: #f8f9fa;
+}
+
+.template-area, .content-area, .named-content, .content-child-area {
+  margin: 10px 0;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  background: white;
+}
+
+.header-area, .body-area {
+  margin: 10px 0;
+  padding: 10px;
+  background: #e9ecef;
+  border-radius: 3px;
+}
+
+h3 {
+  color: #007bff;
+  margin-top: 0;
+}

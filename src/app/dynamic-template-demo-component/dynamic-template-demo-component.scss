@@ -1,0 +1,44 @@
+.demo-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+.user-avatar img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-info h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.user-info p {
+  margin: 0;
+  color: #666;
+}
+
+.product-card {
+  padding: 15px;
+  border: 1px solid #28a745;
+  border-radius: 8px;
+  background: #d4edda;
+}
+
+.product-card h4 {
+  margin: 0 0 10px 0;
+  color: #155724;
+}

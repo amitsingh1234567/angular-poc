@@ -1,0 +1,113 @@
+<div class="add-case-container">
+  <h2>{{ title }}</h2>
+  
+  <form [formGroup]="caseForm" (ngSubmit)="onSubmit()" class="case-form">
+    
+    <div class="form-group">
+      <label for="caseName">{{ formLabels.caseName }} *</label>
+      <input 
+        type="text" 
+        id="caseName" 
+        formControlName="caseName"
+        class="form-control"
+        placeholder="{{ placeholders.caseName }}"
+        [class.is-invalid]="getFormControl('caseName')?.invalid && getFormControl('caseName')?.touched"
+      >
+      <div class="invalid-feedback" *ngIf="getFormControl('caseName')?.invalid && getFormControl('caseName')?.touched">
+        {{ errorMessages.required(formLabels.caseName) }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="caseDescription">{{ formLabels.caseDescription }} *</label>
+      <textarea 
+        id="caseDescription" 
+        formControlName="caseDescription"
+        class="form-control"
+        placeholder="{{ placeholders.caseDescription }}"
+        rows="4"
+        [class.is-invalid]="getFormControl('caseDescription')?.invalid && getFormControl('caseDescription')?.touched"
+      ></textarea>
+      <div class="invalid-feedback" *ngIf="getFormControl('caseDescription')?.invalid && getFormControl('caseDescription')?.touched">
+        {{ errorMessages.required(formLabels.caseDescription) }}
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="priority">{{ formLabels.priority }} *</label>
+        <select 
+          id="priority" 
+          formControlName="priority"
+          class="form-control"
+          [class.is-invalid]="getFormControl('priority')?.invalid && getFormControl('priority')?.touched"
+        >
+          <option *ngFor="let option of priorityOptions" [value]="option.value">{{ option.label }}</option>
+        </select>
+        <div class="invalid-feedback" *ngIf="getFormControl('priority')?.invalid && getFormControl('priority')?.touched">
+          {{ errorMessages.required(formLabels.priority) }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category">{{ formLabels.category }} *</label>
+        <select 
+          id="category" 
+          formControlName="category"
+          class="form-control"
+          [class.is-invalid]="getFormControl('category')?.invalid && getFormControl('category')?.touched"
+        >
+          <option *ngFor="let option of categoryOptions" [value]="option.value">{{ option.label }}</option>
+        </select>
+        <div class="invalid-feedback" *ngIf="getFormControl('category')?.invalid && getFormControl('category')?.touched">
+          {{ errorMessages.required(formLabels.category) }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="assignee">{{ formLabels.assignee }} *</label>
+      <input 
+        type="text" 
+        id="assignee" 
+        formControlName="assignee"
+        class="form-control"
+        placeholder="{{ placeholders.assignee }}"
+        [class.is-invalid]="getFormControl('assignee')?.invalid && getFormControl('assignee')?.touched"
+      >
+      <div class="invalid-feedback" *ngIf="getFormControl('assignee')?.invalid && getFormControl('assignee')?.touched">
+        {{ errorMessages.required(formLabels.assignee) }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="watchers">{{ formLabels.watchers }} *</label>
+      <input 
+        type="text" 
+        id="watchers" 
+        formControlName="watchers"
+        class="form-control"
+        placeholder="{{ placeholders.watchers }}"
+        [class.is-invalid]="getFormControl('watchers')?.invalid && getFormControl('watchers')?.touched"
+      >
+      <div class="invalid-feedback" *ngIf="getFormControl('watchers')?.invalid && getFormControl('watchers')?.touched">
+        {{ errorMessages.required(formLabels.watchers) }}
+      </div>
+    </div>
+
+    <div class="form-error-message" *ngIf="caseForm.invalid && (caseForm.touched || caseForm.dirty)">
+      <p>Please fill in all required fields before submitting.</p>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="caseForm.invalid">
+        {{ buttonLabels.submit }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="caseForm.reset()">
+        {{ buttonLabels.reset }}
+      </button>
+    </div>
+
+    
+  </form>
+</div>

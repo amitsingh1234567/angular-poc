@@ -13,5 +13,6 @@ export const routes: Routes = [
      {path: 'rxjs-operator', loadComponent: () => import('./rxjs-operator-component/rxjs-operator-component').then(comp => comp.RxjsOperatorComponent)},
      {path: 'dynamic-template', loadComponent: () => import('./dynamic-template-component/dynamic-template-component').then(comp => comp.DynamicTemplateComponent)},
      {path: 'dynamic-template-demo', loadComponent: () => import('./dynamic-template-demo-component/dynamic-template-demo-component').then(comp => comp.DynamicTemplateDemoComponent)},
+     {path: 'add-case', loadComponent: () => import('./add-case-component/add-case-component').then(comp => comp.AddCaseComponent)},
      // {path: '**', redirectTo: '/dynamic-template-demo'}
     ];

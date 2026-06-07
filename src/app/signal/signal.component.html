@@ -1,0 +1,296 @@
+<div class="signal-demo-container">
+  <h1>Angular Signals Comprehensive Demo</h1>
+  
+  <!-- Basic Signals Section -->
+  <section class="demo-section">
+    <h2>Basic Signals</h2>
+    
+    <div class="signal-group">
+      <h3>Counter Signal</h3>
+      <p>Current count: <strong>{{ countValue }}</strong></p>
+      <p>Doubled count (computed): <strong>{{ doubledCount() }}</strong></p>
+      <div class="button-group">
+        <button (click)="incrementCount()">Increment</button>
+        <button (click)="decrementCount()">Decrement</button>
+        <button (click)="resetCount()">Reset</button>
+      </div>
+    </div>
+    
+    <div class="signal-group">
+      <h3>Name Signal</h3>
+      <p>Current name: <strong>{{ nameValue }}</strong></p>
+      <p>Greeting (computed): <strong>{{ greeting() }}</strong></p>
+      <input 
+        type="text" 
+        [value]="nameValue" 
+        (input)="updateName($any($event.target).value)"
+        placeholder="Enter new name"
+      >
+    </div>
+    
+    <div class="signal-group">
+      <h3>Boolean Signal</h3>
+      <p>Enabled status: <strong>{{ isEnabledValue ? 'Enabled' : 'Disabled' }}</strong></p>
+      <button (click)="toggleEnabled()">Toggle Enabled</button>
+    </div>
+  </section>
+  
+  <!-- Array Signals Section -->
+  <section class="demo-section">
+    <h2>Array Signals</h2>
+    
+    <div class="signal-group">
+      <h3>Data Array Signal</h3>
+      <ul>
+        <li *ngFor="let item of dataValue; let i = index">
+          {{ item }} 
+          <button (click)="removeItem(i)">Remove</button>
+        </li>
+      </ul>
+      <div class="input-group">
+        <input 
+          type="text" 
+          #newItemInput 
+          placeholder="New item"
+        >
+        <button (click)="addItem(newItemInput.value); newItemInput.value=''">Add Item</button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Object Signals Section -->
+  <section class="demo-section">
+    <h2>Object Signals</h2>
+    
+    <div class="signal-group">
+      <h3>User Object Signal</h3>
+      <div class="user-info">
+        <p><strong>ID:</strong> {{ userValue.id }}</p>
+        <p><strong>Name:</strong> {{ userValue.name }}</p>
+        <p><strong>Email:</strong> {{ userValue.email }}</p>
+        <p><strong>Age:</strong> {{ userValue.age }}</p>
+        <p><strong>Is Adult:</strong> {{ isAdult() ? 'Yes' : 'No' }}</p>
+        <p><strong>User Info (computed):</strong> {{ userInfo() }}</p>
+      </div>
+      
+      <div class="user-controls">
+        <div class="input-group">
+          <label>Name:</label>
+          <input 
+            type="text" 
+            [value]="userValue.name" 
+            (input)="updateUser('name', $any($event.target).value)"
+          >
+        </div>
+        <div class="input-group">
+          <label>Email:</label>
+          <input 
+            type="email" 
+            [value]="userValue.email" 
+            (input)="updateUser('email', $any($event.target).value)"
+          >
+        </div>
+        <div class="input-group">
+          <label>Age:</label>
+          <input 
+            type="number" 
+            [value]="userValue.age" 
+            (input)="updateUser('age', parseAge($any($event.target).value))"
+          >
+        </div>
+        <button (click)="resetUser()">Reset User</button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Simple Parent-Child Communication -->
+  <section class="demo-section">
+    <h2>Simple Parent-Child Communication</h2>
+    
+    <div class="signal-group">
+      <h3>Parent Controls</h3>
+      <div class="parent-controls">
+        <div class="input-group">
+          <label>Parent Message:</label>
+          <input 
+            type="text" 
+            [value]="parentMessageValue" 
+            (input)="updateParentMessage($any($event.target).value)"
+            placeholder="Type parent message"
+          >
+        </div>
+        <div class="input-group">
+          <label>Parent Counter:</label>
+          <input 
+            type="number" 
+            [value]="parentCounterValue" 
+            (input)="updateParentCounter(parseAge($any($event.target).value))"
+            placeholder="Enter number"
+          >
+        </div>
+      </div>
+    </div>
+    
+    <div class="signal-group">
+      <h3>Child Component</h3>
+      <app-simple-child
+        [parentMessage]="parentMessageValue"
+        [parentCounter]="parentCounterValue"
+        (messageToParent)="onMessageFromChild($event)"
+        (counterToParent)="onCounterFromChild($event)"
+      ></app-simple-child>
+    </div>
+    
+    <div class="signal-group">
+      <h3>Messages from Child</h3>
+      <div class="child-data">
+        <div *ngIf="messagesFromChildValue.length === 0" class="no-data">No messages received from child</div>
+        <div *ngFor="let msg of messagesFromChildValue; let i = index" class="data-item">
+          {{ i + 1 }}. {{ msg }}
+        </div>
+      </div>
+      
+      <h3>Counters from Child</h3>
+      <div class="child-data">
+        <div *ngIf="countersFromChildValue.length === 0" class="no-data">No counters received from child</div>
+        <div *ngFor="let counter of countersFromChildValue; let i = index" class="data-item">
+          {{ i + 1 }}. {{ counter }}
+        </div>
+      </div>
+      
+      <button (click)="clearChildData()">Clear Child Data</button>
+    </div>
+  </section>
+  
+  <!-- Todo List Section -->
+  <section class="demo-section">
+    <h2>Todo List with Signals</h2>
+    
+    <div class="todo-stats">
+      <p><strong>Total:</strong> {{ todoStats().total }}</p>
+      <p><strong>Completed:</strong> {{ todoStats().completed }}</p>
+      <p><strong>Pending:</strong> {{ todoStats().pending }}</p>
+      <p><strong>Completion Rate:</strong> {{ todoStats().completionRate | number:'1.0-1' }}%</p>
+    </div>
+    
+    <div class="todo-controls">
+      <div class="input-group">
+        <input 
+          type="text" 
+          #newTodoInput 
+          placeholder="New todo"
+        >
+        <select #prioritySelect>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button (click)="addTodoFromInputs(newTodoInput.value, prioritySelect.value); newTodoInput.value=''">Add Todo</button>
+      </div>
+      
+      <div class="input-group">
+        <input 
+          type="text" 
+          [value]="searchTermValue" 
+          (input)="updateSearchTerm($any($event.target).value)"
+          placeholder="Search todos..."
+        >
+        <select [value]="selectedPriorityValue" (change)="updateSelectedPriority($any($event.target).value)">
+          <option value="all">All Priorities</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      
+      <div class="button-group">
+        <button (click)="markAllCompleted()">Mark All Completed</button>
+        <button (click)="clearCompleted()">Clear Completed</button>
+      </div>
+    </div>
+    
+    <div class="todo-list">
+      <div *ngFor="let todo of filteredTodosValue" class="todo-item" [class.completed]="todo.completed">
+        <div class="todo-content">
+          <input 
+            type="checkbox" 
+            [checked]="todo.completed" 
+            (change)="toggleTodo(todo.id)"
+          >
+          <span class="todo-title">{{ todo.title }}</span>
+          <span class="todo-priority" [class]="todo.priority">{{ todo.priority }}</span>
+        </div>
+        <div class="todo-actions">
+          <input 
+            type="text" 
+            [value]="todo.title" 
+            (input)="updateTodoTitle(todo.id, $any($event.target).value)"
+            class="todo-title-input"
+          >
+          <select [value]="todo.priority" (change)="updateTodoPriority(todo.id, $any($event.target).value)">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button (click)="deleteTodo(todo.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Advanced Signal Patterns -->
+  <section class="demo-section">
+    <h2>Advanced Signal Patterns</h2>
+    
+    <div class="signal-group">
+      <h3>Loading and Error States</h3>
+      <div *ngIf="loadingValue" class="loading">Loading...</div>
+      <div *ngIf="errorValue" class="error">
+        {{ errorValue }}
+        <button (click)="clearError()">Clear Error</button>
+      </div>
+      <div class="button-group">
+        <button (click)="simulateAsyncOperation()">Simulate Async Operation</button>
+        <button (click)="simulateError()">Simulate Error</button>
+      </div>
+    </div>
+    
+    <div class="signal-group">
+      <h3>Signal Chaining and Syncing</h3>
+      <p>Counter: <strong>{{ counterValue }}</strong></p>
+      <p>Message: <strong>{{ messageValue }}</strong></p>
+      <div class="button-group">
+        <button (click)="demonstrateSignalChaining()">Demonstrate Chaining</button>
+        <button (click)="demonstrateAsyncOperations()">Demonstrate Async</button>
+        <button (click)="copySignal()">Copy Count to Counter</button>
+        <button (click)="syncSignals()">Sync Name with User Name</button>
+      </div>
+    </div>
+    
+    <div class="signal-group">
+      <h3>Debug Information</h3>
+      <button (click)="logCurrentState()">Log Current State to Console</button>
+      <div class="debug-info">
+        <p>Check browser console for detailed signal state information</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- High Priority Todos (Computed Signal) -->
+  <section class="demo-section">
+    <h2>Computed Signals Example</h2>
+    
+    <div class="signal-group">
+      <h3>High Priority Todos (Computed)</h3>
+      <div *ngIf="highPriorityTodos().length === 0" class="no-items">
+        No high priority todos
+      </div>
+      <ul *ngIf="highPriorityTodos().length > 0">
+        <li *ngFor="let todo of highPriorityTodos()">
+          {{ todo.title }} 
+          <span class="todo-priority high">{{ todo.priority }}</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>

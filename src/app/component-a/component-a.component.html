@@ -1,0 +1,91 @@
+<div class="component-box component-a">
+  <h3>Component A (Data Source)</h3>
+  
+  <div class="data-section">
+    <h4>📊 Shared Counter</h4>
+    <div class="counter-display">
+      <span class="counter-value">{{ sharedDataService.counter }}</span>
+      <span class="counter-status">{{ sharedDataService.counterStatus() }}</span>
+    </div>
+    <div class="counter-controls">
+      <button (click)="increment()">➕ Increment</button>
+      <button (click)="decrement()">➖ Decrement</button>
+      <button (click)="reset()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <div class="data-section">
+    <h4>💬 Shared Message</h4>
+    <div class="message-controls">
+      <input 
+        type="text" 
+        [value]="sharedDataService.message" 
+        (input)="updateMessage($any($event.target).value)"
+        placeholder="Type a message"
+        class="message-input"
+      >
+      <div class="message-info">
+        Length: {{ sharedDataService.messageLength() }} characters
+      </div>
+    </div>
+  </div>
+
+  <div class="data-section">
+    <h4>👤 Shared User</h4>
+    <div class="user-controls">
+      <input 
+        type="text" 
+        [value]="sharedDataService.user.name" 
+        (input)="updateUserName($any($event.target).value)"
+        placeholder="User name"
+        class="user-input"
+      >
+      <select 
+        [value]="sharedDataService.user.status" 
+        (change)="updateUserStatus($any($event.target).value)"
+        class="status-select"
+      >
+        <option value="online">🟢 Online</option>
+        <option value="offline">🔴 Offline</option>
+        <option value="away">🟡 Away</option>
+        <option value="busy">🔵 Busy</option>
+      </select>
+      <div class="user-info">
+        {{ sharedDataService.userStatus() }}
+      </div>
+    </div>
+  </div>
+
+  <div class="data-section">
+    <h4>📝 Shared Items</h4>
+    <div class="items-controls">
+      <div class="add-item">
+        <input 
+          type="text" 
+          #newItem 
+          placeholder="New item name"
+          class="item-input"
+        >
+        <button (click)="addItem(newItem.value); newItem.value=''">➕ Add</button>
+      </div>
+      <div class="items-list">
+        <div *ngFor="let item of sharedDataService.items; let i = index" class="item">
+          {{ i + 1 }}. {{ item }}
+          <button (click)="removeItem(i)" class="remove-btn">❌</button>
+        </div>
+      </div>
+      <div class="items-info">
+        Total items: {{ sharedDataService.itemsCount() }}
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button (click)="resetAll()" class="reset-btn">🔄 Reset All Data</button>
+  </div>
+
+  <div class="data-section">
+    <h3>Value: {{name()}}</h3>
+    <button (click)="updateName()">Update Name</button>
+  </div>
+</div>

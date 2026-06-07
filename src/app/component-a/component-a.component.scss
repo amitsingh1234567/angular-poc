@@ -1,0 +1,93 @@
+.component-a {
+  border: 3px solid #28a745;
+  background: linear-gradient(135deg, #f8fff9, #e8f5e8);
+}
+
+.counter-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.counter-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.counter-status {
+  color: #6c757d;
+  font-style: italic;
+}
+
+.counter-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.message-input, .user-input, .item-input {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.status-select {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.message-info, .user-info, .items-info {
+  font-size: 12px;
+  color: #6c757d;
+  margin: 5px 0;
+}
+
+.add-item {
+  display: flex;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.item-input {
+  flex: 1;
+}
+
+.items-list {
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 10px 0;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+  margin: 2px 0;
+  background: white;
+  border-radius: 3px;
+  border-left: 3px solid #28a745;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.reset-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}

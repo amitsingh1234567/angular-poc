@@ -14,5 +14,7 @@ export const routes: Routes = [
      {path: 'dynamic-template', loadComponent: () => import('./dynamic-template-component/dynamic-template-component').then(comp => comp.DynamicTemplateComponent)},
      {path: 'dynamic-template-demo', loadComponent: () => import('./dynamic-template-demo-component/dynamic-template-demo-component').then(comp => comp.DynamicTemplateDemoComponent)},
      {path: 'add-case', loadComponent: () => import('./add-case-component/add-case-component').then(comp => comp.AddCaseComponent)},
+     {path: 'signal', loadComponent: () => import('./signal/signal.component').then(comp => comp.SignalComponent)},
+    {path: 'signal-demo', loadComponent: () => import('./signal-demo/signal-demo.component').then(comp => comp.SignalDemoComponent)},
      // {path: '**', redirectTo: '/dynamic-template-demo'}
     ];

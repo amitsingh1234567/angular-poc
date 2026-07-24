@@ -9,9 +9,9 @@ import { CommonModule } from '@angular/common';
   styleUrl: './form-component.scss',
 })
 export class FormComponent implements OnInit {
- userForm!: FormGroup;
+  userForm!: FormGroup;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.userForm = this.fb.group({
@@ -48,8 +48,8 @@ export class FormComponent implements OnInit {
   /** Create contact (object inside array) */
   createContact(): FormGroup {
     return this.fb.group({
-      email: [''],
-      mobile: ['']
+      email: ['', [Validators.required, Validators.email]],
+      mobile: ['', Validators.required]
     });
   }
 
@@ -70,17 +70,21 @@ export class FormComponent implements OnInit {
   }
 
   submit(): void {
+    if (this.userForm.invalid) {
+      this.userForm.markAllAsTouched();
+      return;
+    }
     const formValue = this.userForm.value;
-    
+
     // Filter out empty strings from skills array
     const filteredSkills = formValue.skills.filter((skill: string) => skill.trim() !== '');
-    
+
     // Create clean form value with filtered skills
     const cleanFormValue = {
       ...formValue,
       skills: filteredSkills
     };
-    
-    console.log(cleanFormValue);
+
+    console.log(formValue);
   }
 }

@@ -1,17 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ComponentAComponent } from '../component-a/component-a.component';
 import { ComponentBComponent } from '../component-b/component-b.component';
 import { SharedDataService } from '../shared-data/shared-data.service';
+import { HighlightDirective } from '../directive/highlight.directive';
+import { ColorDirective } from '../directive/color.directive';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-signal-demo',
   standalone: true,
-  imports: [CommonModule, ComponentAComponent, ComponentBComponent],
+  imports: [CommonModule, ComponentAComponent, ComponentBComponent, HighlightDirective, ColorDirective],
   template: `
     <div class="demo-container">
-      <h1>🔄 Signal Auto-Update Demo</h1>
-      
+      <h1 appHighlight>🔄 Signal Auto-Update Demo</h1>
+      <p [appColor]="'pink'">Blue Text</p>
+
+      <p [appColor]="'green'">Green Text</p>
+      <button appColor>
+  Save
+</button>      
+
       <div class="demo-description">
         <h2>How it works:</h2>
         <ul>
@@ -189,5 +198,20 @@ import { SharedDataService } from '../shared-data/shared-data.service';
   `]
 })
 export class SignalDemoComponent {
-  constructor(public sharedDataService: SharedDataService) {}
+  constructor(public sharedDataService: SharedDataService) { 
+
+    effect(() => {
+      console.log('Effect triggered: Counter is now', this.number());
+    })
+
+  }
+  number = signal(0);
+
+  // ngOnInit(): void {
+  //   interval(1000).subscribe(val => {
+  //     console.log(val);
+  //   });
+  // }
+
+  
 }
